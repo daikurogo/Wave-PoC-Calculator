@@ -48,11 +48,11 @@ a { color: var(--blue); text-decoration: none; }
 a:hover { text-decoration: underline; }
 h1, h2, h3, p { margin: 0; }
 
-.wrap { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
 .topbar { border-bottom: 1px solid var(--gray-20); }
 .topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
-.top-actions { display: flex; align-items: center; gap: 12px; }
+.top-actions { display: flex; align-items: center; gap: 10px; }
 .lang { display: inline-flex; padding: 3px; border: 1px solid var(--gray-20); border-radius: 999px; background: var(--gray-10); }
 .lang-btn { appearance: none; border: 0; background: transparent; color: var(--gray-60); font: 600 13px/1 var(--font); height: 28px; padding: 0 12px; border-radius: 999px; cursor: pointer; transition: background .15s, color .15s; }
 .lang-btn:hover { color: #000; }
@@ -94,17 +94,27 @@ html[lang="ko"] .headline .big, html[lang="ko"] .tile .value, html[lang="ko"] .f
 .hero h1 { font-size: 48px; line-height: 56px; letter-spacing: -.5px; font-weight: 600; max-width: 820px; }
 .hero p { margin-top: 16px; font-size: 18px; line-height: 28px; color: var(--gray-60); max-width: 760px; }
 
-.layout { display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); gap: 32px; align-items: start; padding-bottom: 80px; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; padding-bottom: 80px; }
 
 .card { min-width: 0; background: var(--gray-10); border-radius: var(--radius-card); padding: 24px; }
 .card-white { background: #fff; border: 1px solid var(--gray-20); }
 .card-title { font-size: 20px; font-weight: 600; letter-spacing: -.2px; line-height: 28px; }
 .card-sub { font-size: 14px; color: var(--gray-60); margin-top: 2px; }
 
-.inputs { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; padding: 24px 24px 28px; }
-.inputs-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
-.group { margin-top: 24px; }
+.inputs { padding: 24px; }
+.inputs-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.inputs-actions { display: flex; align-items: center; gap: 8px; }
+.toggle-btn { display: inline-flex; align-items: center; gap: 6px; }
+.toggle-icon { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--gray-10); font-size: 15px; font-weight: 700; line-height: 1; }
+.inputs-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px; margin-top: 20px; }
+.group { background: #fff; border: 1px solid var(--gray-20); border-radius: 14px; padding: 16px 18px; }
 .group-title { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--gray-60); padding-bottom: 8px; border-bottom: 1px solid var(--gray-20); margin-bottom: 4px; }
+.inputs-summary { display: none; margin-top: 16px; }
+.inputs.collapsed .inputs-groups { display: none; }
+.inputs.collapsed .inputs-summary { display: flex; flex-wrap: wrap; gap: 8px; }
+.summary-chip { display: inline-flex; align-items: baseline; gap: 6px; background: #fff; border: 1px solid var(--gray-20); border-radius: 999px; padding: 5px 12px; font-size: 13px; line-height: 1.3; }
+.summary-chip .k { color: var(--gray-60); }
+.summary-chip .v { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
 .field { padding: 14px 0 6px; }
 .field-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
 .field label { font-size: 14px; font-weight: 600; }
@@ -235,21 +245,112 @@ input[type=range]:focus-visible { outline: 2px solid var(--blue); outline-offset
   .headline { grid-template-columns: 1fr; padding: 22px; }
   .headline .alt { border-left: 0; padding-left: 0; border-top: 1px solid rgba(255,255,255,.16); padding-top: 20px; }
 }
-@media (max-width: 899px) {
-  .layout { grid-template-columns: minmax(0, 1fr); }
-  .inputs { position: static; max-height: none; }
+@media (max-width: 780px) {
+  .inputs-groups { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
 @media (max-width: 720px) {
   .wrap { padding: 0 16px; }
   .hero { padding: 36px 0 24px; }
   .hero h1 { font-size: 34px; line-height: 40px; }
   html[lang="ja"] .hero h1, html[lang="ko"] .hero h1 { font-size: 28px; line-height: 38px; }
-  .top-actions .btn { display: none; }
+  #about { display: none; }
   .hero p { font-size: 16px; line-height: 24px; }
   .headline .big { font-size: 48px; line-height: 56px; }
   .tiles { grid-template-columns: 1fr; }
   .card { padding: 18px; }
   .farrow { display: none; }
+}
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+  body {
+    background: #fff;
+    font-size: 12.5px;
+    line-height: 1.4;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .wrap { max-width: none; padding: 0; }
+  .topbar { border-bottom: 1px solid var(--gray-20); }
+  .topbar .wrap { height: 40px; }
+  .top-actions, #reset, #toggle-inputs, .inputs-sub-screen { display: none !important; }
+  .hero { padding: 14px 0 12px; }
+  .eyebrow { font-size: 11px; margin-bottom: 4px; }
+  .hero h1, html[lang="ja"] .hero h1, html[lang="ko"] .hero h1 { font-size: 22px; line-height: 1.3; max-width: none; }
+  .hero p, html[lang="ja"] .hero p, html[lang="ko"] .hero p { margin-top: 6px; font-size: 12px; line-height: 1.5; max-width: none; }
+  .layout { gap: 14px; padding-bottom: 0; }
+  .results { gap: 14px; }
+  .card { padding: 14px 16px; border-radius: 12px; break-inside: avoid; page-break-inside: avoid; }
+  .card-title { font-size: 15px; line-height: 20px; }
+  .card-sub { font-size: 11.5px; }
+  .inputs { padding: 12px 16px; background: var(--gray-10); }
+  .inputs-groups { display: none !important; }
+  .inputs-summary {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px 10px;
+    margin-top: 10px;
+  }
+  .summary-chip {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+  .headline {
+    padding: 16px 20px;
+    border-radius: 12px;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 20px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .headline .big { font-size: 40px; line-height: 46px; }
+  .headline .big small { font-size: 20px; }
+  .headline .alt { border-left: 1px solid rgba(255,255,255,.16); border-top: 0; padding-left: 20px; padding-top: 0; }
+  .headline .alt .num { font-size: 26px; line-height: 32px; }
+  .headline .expl { font-size: 11.5px; line-height: 1.45; margin-top: 6px; }
+  .headline .metric { margin-top: 8px; font-size: 12px; padding: 4px 10px; }
+  .benefit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+  .benefit { padding: 10px 12px; border-radius: 10px; }
+  .benefit .n { font-size: 24px; line-height: 28px; }
+  .benefit .t { font-size: 12px; }
+  .benefit .d { font-size: 11px; line-height: 1.4; }
+  .benefit .f { font-size: 10.5px; padding-top: 6px; }
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; break-inside: avoid; page-break-inside: avoid; }
+  .tile { padding: 12px 14px; border-radius: 12px; break-inside: avoid; page-break-inside: avoid; }
+  .tile .label { font-size: 11.5px; }
+  .tile .value { font-size: 24px; line-height: 30px; margin-top: 4px; }
+  .tile .value small { font-size: 13px; }
+  .tile .sub { font-size: 11.5px; }
+  .tile .hint { font-size: 11px; line-height: 1.4; margin-top: 8px; }
+  .tile .fine { font-size: 10.5px; line-height: 1.35; padding-top: 6px; }
+  .funnel { gap: 6px; margin-top: 10px; flex-wrap: nowrap; }
+  .fstep, .fmult { padding: 10px 12px; border-radius: 10px; min-width: 0; }
+  .fstep .n, .fmult .n { font-size: 22px; line-height: 26px; }
+  .fstep .t, .fmult .t { font-size: 11.5px; }
+  .fstep .d, .fmult .d { font-size: 10.5px; line-height: 1.35; }
+  .farrow { display: block; font-size: 15px; }
+  .warnings { gap: 8px; margin-top: 10px; }
+  .warn { padding: 9px 12px; border-radius: 10px; font-size: 11.5px; line-height: 1.45; break-inside: avoid; page-break-inside: avoid; }
+  .warn .sm { font-size: 11px; }
+  .tl-scroll { overflow: visible; margin-top: 10px; padding-bottom: 0; }
+  .tl { min-width: 0; width: 100%; padding-right: 8px; }
+  .tl-axis, .tl-row { grid-template-columns: 150px minmax(0, 1fr); }
+  .plot { left: 150px; right: 8px; }
+  .tl-row { min-height: 88px; break-inside: avoid; page-break-inside: avoid; }
+  .rl-head { font-size: 11.5px; top: 6px; }
+  .rl-sub { font-size: 10.5px; height: 22px; }
+  .rl-wave { top: 26px; }
+  .rl-exp { top: 54px; }
+  .seg { height: 22px; }
+  .seg.wave { top: 26px; }
+  .seg.impl-ok, .seg.run-ok, .seg.impl-late, .seg.run-late { top: 54px; }
+  .legend { gap: 6px 14px; margin-top: 10px; font-size: 11px; }
+  .tl-note { font-size: 10.5px; margin-top: 6px; }
+  .footer { margin-top: 14px; padding: 10px 0 0; font-size: 10.5px; }
 }
 </style>
 </head>
@@ -259,6 +360,7 @@ input[type=range]:focus-visible { outline: 2px solid var(--blue); outline-offset
   <div class="wrap">
     <div class="brand"><div class="brand-mark" aria-hidden="true"></div>Amplitude <span>Wave</span></div>
     <div class="top-actions">
+      <button type="button" class="btn btn-outline btn-sm" id="print-btn" data-i18n="header.print"></button>
       <a class="btn btn-dark btn-sm" id="about" href="https://amplitude.com/wave" target="_blank" rel="noopener" data-i18n="header.about"></a>
       <div class="lang" role="group" aria-label="Language" data-i18n-aria="lang.label">
         <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
@@ -280,16 +382,23 @@ input[type=range]:focus-visible { outline: 2px solid var(--blue); outline-offset
 <main class="wrap">
   <div class="layout">
 
-    <aside class="card inputs" aria-label="Inputs" data-i18n-aria="inputs.aria">
+    <section class="card inputs" id="inputs-panel" aria-label="Inputs" data-i18n-aria="inputs.aria">
       <div class="inputs-head">
         <div>
           <h2 class="card-title" data-i18n="inputs.title"></h2>
-          <p class="card-sub" data-i18n="inputs.sub"></p>
+          <p class="card-sub inputs-sub-screen" data-i18n="inputs.sub"></p>
         </div>
-        <button class="btn btn-outline btn-sm" id="reset" type="button" data-i18n="inputs.reset"></button>
+        <div class="inputs-actions">
+          <button class="btn btn-outline btn-sm" id="reset" type="button" data-i18n="inputs.reset"></button>
+          <button class="btn btn-outline btn-sm toggle-btn" id="toggle-inputs" type="button" aria-expanded="true" aria-controls="inputs">
+            <span class="toggle-icon" id="toggle-icon" aria-hidden="true">&minus;</span>
+            <span id="toggle-label"></span>
+          </button>
+        </div>
       </div>
-      <div id="inputs"></div>
-    </aside>
+      <div class="inputs-groups" id="inputs"></div>
+      <div class="inputs-summary" id="inputs-summary" aria-label="Current input assumptions" data-i18n-aria="inputs.summaryAria"></div>
+    </section>
 
     <section class="results" aria-live="polite">
 
@@ -389,6 +498,7 @@ input[type=range]:focus-visible { outline: 2px solid var(--blue); outline-offset
       "doc.title": "Wave PoC impact calculator",
       "doc.description": "Estimate realistic metric impact from an Amplitude Wave proof-of-concept.",
       "lang.label": "Language",
+      "header.print": "Print / PDF",
       "header.about": "About Wave &rarr;",
       "hero.eyebrow": "PoC planning",
       "hero.title": "What impact can a Wave proof-of-concept realistically deliver?",
@@ -397,6 +507,9 @@ input[type=range]:focus-visible { outline: 2px solid var(--blue); outline-offset
       "inputs.title": "Inputs",
       "inputs.sub": "Everything recalculates as you type.",
       "inputs.reset": "Reset",
+      "inputs.collapse": "Hide inputs",
+      "inputs.expand": "Edit inputs",
+      "inputs.summaryAria": "Current input assumptions",
       "headline.label": "Expected uplift on your key metric, within the PoC",
       "headline.altLabel": "If all planned experiments complete",
       "headline.expl_one": "{done} of {total} planned experiment finishes inside the PoC. Uplift = experiments \u00d7 win rate ({win}%) \u00d7 avg uplift ({upl}%) \u00d7 conservative factor ({cons}%).",
@@ -539,6 +652,7 @@ input[type=range]:focus-visible { outline: 2px solid var(--blue); outline-offset
       "doc.title": "Wave PoC インパクト試算ツール",
       "doc.description": "Amplitude Wave の PoC（概念実証）で見込める指標へのインパクトを、現実的に試算します。",
       "lang.label": "言語",
+      "header.print": "PDF保存 / 印刷",
       "header.about": "Waveについて &rarr;",
       "hero.eyebrow": "PoC計画",
       "hero.title": "WaveのPoC（概念実証）で、現実的にどの程度の成果が見込めるか",
@@ -547,6 +661,9 @@ input[type=range]:focus-visible { outline: 2px solid var(--blue); outline-offset
       "inputs.title": "入力",
       "inputs.sub": "入力内容は即時に再計算されます。",
       "inputs.reset": "リセット",
+      "inputs.collapse": "閉じる",
+      "inputs.expand": "開く",
+      "inputs.summaryAria": "現在の前提条件",
       "headline.label": "PoC期間内に見込まれる主要指標の改善率（リフト）",
       "headline.altLabel": "計画した実験がすべて完了した場合",
       "headline.expl": "計画した{total}件の実験のうち、PoC期間内に完了するのは{done}件です。改善率 ＝ 完了実験数 × 勝率（{win}%）× 平均リフト（{upl}%）× 保守係数（{cons}%）。",
@@ -677,6 +794,7 @@ input[type=range]:focus-visible { outline: 2px solid var(--blue); outline-offset
       "doc.title": "Wave PoC 임팩트 계산기",
       "doc.description": "Amplitude Wave PoC(개념 검증)로 기대할 수 있는 지표 개선 효과를 현실적으로 추정합니다.",
       "lang.label": "언어",
+      "header.print": "PDF 저장 / 인쇄",
       "header.about": "Wave 소개 &rarr;",
       "hero.eyebrow": "PoC 계획",
       "hero.title": "Wave PoC(개념 검증)로 현실적으로 어느 정도의 성과를 기대할 수 있을까요?",
@@ -685,6 +803,9 @@ input[type=range]:focus-visible { outline: 2px solid var(--blue); outline-offset
       "inputs.title": "입력",
       "inputs.sub": "입력하는 즉시 결과가 다시 계산됩니다.",
       "inputs.reset": "초기화",
+      "inputs.collapse": "접기",
+      "inputs.expand": "펼치기",
+      "inputs.summaryAria": "현재 입력 조건",
       "headline.label": "PoC 기간 내 기대되는 핵심 지표 리프트(개선율)",
       "headline.altLabel": "계획한 실험이 모두 완료되는 경우",
       "headline.expl": "계획한 실험 {total}건 중 {done}건이 PoC 기간 내에 완료됩니다. 리프트 = 완료된 실험 수 × 승률({win}%) × 평균 리프트({upl}%) × 보수 계수({cons}%).",
@@ -1014,6 +1135,7 @@ input[type=range]:focus-visible { outline: 2px solid var(--blue); outline-offset
     Array.prototype.forEach.call(document.querySelectorAll(".lang-btn"), function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-lang") === LANG ? "true" : "false");
     });
+    updateInputsToggle();
   }
 
   function render() {
@@ -1060,10 +1182,40 @@ input[type=range]:focus-visible { outline: 2px solid var(--blue); outline-offset
       el("t-dur-fine").innerHTML = t("tile.dur.fine", { b: nf(v.baseline, 2), p2: nf(r.p2 * 100, 2), u: nf(v.uplift, 2), d: nf(v.weekly / 7, 0), rounded: rounded });
     }
 
+    renderSummary(v);
     renderBenefits(v, r);
     renderFunnel(v, r);
     renderWarnings(v, r);
     renderTimeline(v, r);
+  }
+
+  var inputsCollapsed = false;
+
+  function updateInputsToggle() {
+    var panel = el("inputs-panel");
+    var btn = el("toggle-inputs");
+    var icon = el("toggle-icon");
+    var label = el("toggle-label");
+    panel.classList.toggle("collapsed", inputsCollapsed);
+    btn.setAttribute("aria-expanded", inputsCollapsed ? "false" : "true");
+    icon.textContent = inputsCollapsed ? "+" : "\u2212";
+    label.textContent = t(inputsCollapsed ? "inputs.expand" : "inputs.collapse");
+  }
+
+  function formatFieldValue(f, val) {
+    if (f.slider) return nf(val, 0) + "%";
+    var dec = f.int ? 0 : 2;
+    var num = nf(val, dec);
+    if (!f.unit) return num;
+    var u = t("f." + f.id + ".unit");
+    if (u.charAt(0) === "%") return num + u;
+    return num + " " + u;
+  }
+
+  function renderSummary(v) {
+    el("inputs-summary").innerHTML = FIELDS.map(function (f) {
+      return '<div class="summary-chip"><span class="k">' + esc(t("f." + f.id + ".label")) + '</span><span class="v">' + esc(formatFieldValue(f, v[f.id])) + "</span></div>";
+    }).join("");
   }
 
   function count(n) {
@@ -1276,6 +1428,13 @@ input[type=range]:focus-visible { outline: 2px solid var(--blue); outline-offset
     if (b) setLang(b.getAttribute("data-lang"), true);
   });
   el("reset").addEventListener("click", reset);
+  el("toggle-inputs").addEventListener("click", function () {
+    inputsCollapsed = !inputsCollapsed;
+    updateInputsToggle();
+  });
+  el("print-btn").addEventListener("click", function () {
+    window.print();
+  });
   LANG = initialLang();
   applyStatic();
   render();
