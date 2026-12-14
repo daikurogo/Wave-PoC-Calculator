@@ -89,10 +89,10 @@ html[lang="ko"] .headline .big, html[lang="ko"] .tile .value, html[lang="ko"] .f
 .btn-outline:hover { border-color: #000; }
 .btn-sm { height: 36px; padding: 0 16px; font-size: 14px; }
 
-.hero { padding: 56px 0 36px; }
-.eyebrow { font-size: 14px; font-weight: 600; color: var(--blue); letter-spacing: .02em; margin-bottom: 12px; }
-.hero h1 { font-size: 48px; line-height: 56px; letter-spacing: -.5px; font-weight: 600; max-width: 820px; }
-.hero p { margin-top: 16px; font-size: 18px; line-height: 28px; color: var(--gray-60); max-width: 760px; }
+.hero { padding: 36px 0 24px; }
+.eyebrow { font-size: 14px; font-weight: 600; color: var(--blue); letter-spacing: .02em; margin-bottom: 10px; }
+.hero h1 { font-size: 44px; line-height: 52px; letter-spacing: -.5px; font-weight: 600; max-width: none; }
+.hero p { margin-top: 12px; font-size: 17px; line-height: 26px; color: var(--gray-60); max-width: none; }
 
 .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; padding-bottom: 80px; }
 
@@ -261,96 +261,109 @@ input[type=range]:focus-visible { outline: 2px solid var(--blue); outline-offset
   .farrow { display: none; }
 }
 @media print {
-  @page { size: A4 portrait; margin: 12mm; }
+  @page { size: A4 portrait; margin: 9mm 10mm; }
   body {
     background: #fff;
-    font-size: 12.5px;
-    line-height: 1.4;
+    font-size: 11px;
+    line-height: 1.35;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
   .wrap { max-width: none; padding: 0; }
   .topbar { border-bottom: 1px solid var(--gray-20); }
-  .topbar .wrap { height: 40px; }
+  .topbar .wrap { height: 30px; }
+  .brand { font-size: 14px; gap: 7px; }
+  .brand-mark { width: 20px; height: 20px; border-radius: 6px; }
   .top-actions, #reset, #toggle-inputs, .inputs-sub-screen { display: none !important; }
-  .hero { padding: 14px 0 12px; }
-  .eyebrow { font-size: 11px; margin-bottom: 4px; }
-  .hero h1, html[lang="ja"] .hero h1, html[lang="ko"] .hero h1 { font-size: 22px; line-height: 1.3; max-width: none; }
-  .hero p, html[lang="ja"] .hero p, html[lang="ko"] .hero p { margin-top: 6px; font-size: 12px; line-height: 1.5; max-width: none; }
-  .layout { gap: 14px; padding-bottom: 0; }
-  .results { gap: 14px; }
-  .card { padding: 14px 16px; border-radius: 12px; break-inside: avoid; page-break-inside: avoid; }
-  .card-title { font-size: 15px; line-height: 20px; }
-  .card-sub { font-size: 11.5px; }
-  .inputs { padding: 12px 16px; background: var(--gray-10); }
+  .hero { padding: 8px 0 10px; }
+  .eyebrow { font-size: 10px; margin-bottom: 2px; }
+  .hero h1, html[lang="ja"] .hero h1, html[lang="ko"] .hero h1 { font-size: 18px; line-height: 1.28; max-width: none; }
+  .hero p, html[lang="ja"] .hero p, html[lang="ko"] .hero p { margin-top: 4px; font-size: 10.5px; line-height: 1.4; max-width: none; }
+  .layout { gap: 10px; padding-bottom: 0; }
+  .results { gap: 10px; }
+  .card { padding: 10px 12px; border-radius: 10px; break-inside: avoid; page-break-inside: avoid; }
+  .card.timeline-card { break-inside: auto; page-break-inside: auto; }
+  .card-title { font-size: 13.5px; line-height: 18px; }
+  .card-sub { font-size: 10.5px; margin-top: 1px; }
+  .inputs { padding: 9px 12px; background: var(--gray-10); }
   .inputs-groups { display: none !important; }
   .inputs-summary {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px 10px;
-    margin-top: 10px;
+    gap: 4px 8px;
+    margin-top: 7px;
   }
   .summary-chip {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     gap: 6px;
-    border-radius: 8px;
-    padding: 4px 8px;
-    font-size: 11px;
+    border-radius: 6px;
+    padding: 3px 7px;
+    font-size: 9.5px;
+    line-height: 1.25;
   }
+  .summary-chip .v { white-space: nowrap; }
   .headline {
-    padding: 16px 20px;
-    border-radius: 12px;
-    grid-template-columns: 1.3fr 1fr;
-    gap: 20px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 16px;
     break-inside: avoid;
     page-break-inside: avoid;
   }
-  .headline .big { font-size: 40px; line-height: 46px; }
-  .headline .big small { font-size: 20px; }
-  .headline .alt { border-left: 1px solid rgba(255,255,255,.16); border-top: 0; padding-left: 20px; padding-top: 0; }
-  .headline .alt .num { font-size: 26px; line-height: 32px; }
-  .headline .expl { font-size: 11.5px; line-height: 1.45; margin-top: 6px; }
-  .headline .metric { margin-top: 8px; font-size: 12px; padding: 4px 10px; }
-  .benefit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
-  .benefit { padding: 10px 12px; border-radius: 10px; }
-  .benefit .n { font-size: 24px; line-height: 28px; }
-  .benefit .t { font-size: 12px; }
-  .benefit .d { font-size: 11px; line-height: 1.4; }
-  .benefit .f { font-size: 10.5px; padding-top: 6px; }
-  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; break-inside: avoid; page-break-inside: avoid; }
-  .tile { padding: 12px 14px; border-radius: 12px; break-inside: avoid; page-break-inside: avoid; }
-  .tile .label { font-size: 11.5px; }
-  .tile .value { font-size: 24px; line-height: 30px; margin-top: 4px; }
-  .tile .value small { font-size: 13px; }
-  .tile .sub { font-size: 11.5px; }
-  .tile .hint { font-size: 11px; line-height: 1.4; margin-top: 8px; }
-  .tile .fine { font-size: 10.5px; line-height: 1.35; padding-top: 6px; }
-  .funnel { gap: 6px; margin-top: 10px; flex-wrap: nowrap; }
-  .fstep, .fmult { padding: 10px 12px; border-radius: 10px; min-width: 0; }
-  .fstep .n, .fmult .n { font-size: 22px; line-height: 26px; }
-  .fstep .t, .fmult .t { font-size: 11.5px; }
-  .fstep .d, .fmult .d { font-size: 10.5px; line-height: 1.35; }
-  .farrow { display: block; font-size: 15px; }
-  .warnings { gap: 8px; margin-top: 10px; }
-  .warn { padding: 9px 12px; border-radius: 10px; font-size: 11.5px; line-height: 1.45; break-inside: avoid; page-break-inside: avoid; }
-  .warn .sm { font-size: 11px; }
-  .tl-scroll { overflow: visible; margin-top: 10px; padding-bottom: 0; }
-  .tl { min-width: 0; width: 100%; padding-right: 8px; }
-  .tl-axis, .tl-row { grid-template-columns: 150px minmax(0, 1fr); }
-  .plot { left: 150px; right: 8px; }
-  .tl-row { min-height: 88px; break-inside: avoid; page-break-inside: avoid; }
-  .rl-head { font-size: 11.5px; top: 6px; }
-  .rl-sub { font-size: 10.5px; height: 22px; }
-  .rl-wave { top: 26px; }
-  .rl-exp { top: 54px; }
-  .seg { height: 22px; }
-  .seg.wave { top: 26px; }
-  .seg.impl-ok, .seg.run-ok, .seg.impl-late, .seg.run-late { top: 54px; }
-  .legend { gap: 6px 14px; margin-top: 10px; font-size: 11px; }
-  .tl-note { font-size: 10.5px; margin-top: 6px; }
-  .footer { margin-top: 14px; padding: 10px 0 0; font-size: 10.5px; }
+  .headline .label { font-size: 11px; }
+  .headline .big { font-size: 34px; line-height: 38px; margin-top: 4px; }
+  .headline .big small { font-size: 17px; }
+  .headline .alt { border-left: 1px solid rgba(255,255,255,.16); border-top: 0; padding-left: 16px; padding-top: 0; }
+  .headline .alt .num { font-size: 23px; line-height: 28px; margin-top: 3px; }
+  .headline .expl { font-size: 10px; line-height: 1.38; margin-top: 4px; max-width: none; }
+  .headline .metric { margin-top: 6px; font-size: 11px; padding: 3px 9px; }
+  .benefit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+  .benefit { padding: 8px 10px; border-radius: 8px; }
+  .benefit .n { font-size: 20px; line-height: 24px; }
+  .benefit .t { font-size: 11px; margin-top: 1px; }
+  .benefit .d { font-size: 9.5px; line-height: 1.35; margin-top: 2px; }
+  .benefit .f { font-size: 9px; line-height: 1.3; padding-top: 4px; }
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; break-inside: avoid; page-break-inside: avoid; }
+  .tile { padding: 10px 12px; border-radius: 10px; break-inside: avoid; page-break-inside: avoid; }
+  .tile .label { font-size: 10.5px; }
+  .tile .value { font-size: 21px; line-height: 26px; margin-top: 3px; }
+  .tile .value small { font-size: 12px; }
+  .tile .sub { font-size: 10.5px; }
+  .tile .hint, html[lang="ja"] .tile .hint, html[lang="ko"] .tile .hint { font-size: 9.5px; line-height: 1.35; margin-top: 5px; }
+  .tile .fine { font-size: 9px; line-height: 1.3; padding-top: 5px; }
+  .funnel { gap: 5px; margin-top: 8px; flex-wrap: nowrap; }
+  .fstep, .fmult { padding: 8px 10px; border-radius: 8px; min-width: 0; }
+  .fstep .n, .fmult .n { font-size: 20px; line-height: 24px; }
+  .fstep .t, .fmult .t { font-size: 10.5px; }
+  .fstep .d, .fmult .d { font-size: 9.5px; line-height: 1.3; }
+  .farrow { display: block; font-size: 14px; }
+  .warnings { gap: 6px; margin-top: 8px; }
+  .warn { padding: 7px 10px; border-radius: 8px; font-size: 10.5px; line-height: 1.38; gap: 8px; break-inside: avoid; page-break-inside: avoid; }
+  .warn .ico { flex: 0 0 18px; height: 18px; font-size: 11px; }
+  .warn .sm { font-size: 9.5px; }
+  .tl-scroll { overflow: visible; margin-top: 6px; padding-bottom: 0; }
+  .tl { min-width: 0; width: 100%; padding-right: 6px; }
+  .tl-axis { height: 34px; }
+  .tick-label { top: 20px; font-size: 9.5px; }
+  .axis-label { padding-top: 20px; font-size: 9.5px; }
+  .gridline, .post-poc { top: 34px; }
+  .tl-axis, .tl-row { grid-template-columns: 145px minmax(0, 1fr); }
+  .plot { left: 145px; right: 6px; }
+  .tl-row { min-height: 70px; break-inside: avoid; page-break-inside: avoid; }
+  .rl-head { font-size: 10.5px; top: 4px; line-height: 14px; }
+  .rl-sub { font-size: 9.5px; height: 19px; line-height: 12px; }
+  .rl-wave { top: 21px; }
+  .rl-exp { top: 44px; }
+  .seg { height: 19px; }
+  .seg.wave { top: 21px; }
+  .seg.impl-ok, .seg.run-ok, .seg.impl-late, .seg.run-late { top: 44px; }
+  .poc-flag { font-size: 9.5px; padding: 1px 6px; }
+  .legend { gap: 4px 12px; margin-top: 8px; font-size: 9.5px; }
+  .legend i { width: 16px; height: 10px; }
+  .tl-note { font-size: 9.5px; margin-top: 4px; }
+  .footer { margin-top: 10px; padding: 8px 0 0; font-size: 9.5px; }
 }
 </style>
 </head>
@@ -458,7 +471,7 @@ input[type=range]:focus-visible { outline: 2px solid var(--blue); outline-offset
         <div class="warnings" id="warnings"></div>
       </div>
 
-      <div class="card card-white">
+      <div class="card card-white timeline-card">
         <h2 class="card-title" data-i18n="tl.title"></h2>
         <p class="card-sub" data-i18n="tl.sub"></p>
         <div class="tl-scroll"><div class="tl" id="timeline"></div></div>
